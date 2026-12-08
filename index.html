@@ -394,7 +394,8 @@ body::after {
   background: var(--blue);
   border-radius: 0 2px 2px 0;
 }
-.nav-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; opacity: 0.8; }
+.nav-icon { width: 20px; text-align: center; flex-shrink: 0; opacity: 0.65; display: flex; align-items: center; justify-content: center; }
+.nav-icon svg { display: block; }
 .nav-item.active .nav-icon { opacity: 1; }
 .pending-badge {
   background: var(--red);
@@ -501,7 +502,7 @@ body::after {
 }
 
 /* Top accent strip */
-.glass-card.accent-blue::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--blue); }
+.glass-card.accent-blue::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--blue); display:none; }
 .glass-card.accent-teal::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--teal); }
 .glass-card.accent-purple::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--purple); }
 .glass-card.accent-green::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: var(--green); }
@@ -637,10 +638,10 @@ select.input-field option { background: var(--bg-dropdown); }
   font-family: var(--font-mono);
   margin-left: 10px;
 }
-.dhero-badge.safe { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
-.dhero-badge.warn { background: rgba(251,146,60,0.15); color: var(--orange); border: 1px solid rgba(251,146,60,0.2); }
-.dhero-badge.danger { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
-.dhero-badge.neutral { background: var(--glass); color: var(--text-tertiary); border: 1px solid var(--glass-border); }
+.dhero-badge.safe { background: rgba(74,124,89,0.08); color: var(--green); border: 1px solid rgba(74,124,89,0.15); }
+.dhero-badge.warn { background: rgba(212,145,94,0.08); color: var(--orange); border: 1px solid rgba(212,145,94,0.15); }
+.dhero-badge.danger { background: rgba(212,94,94,0.08); color: var(--red); border: 1px solid rgba(212,94,94,0.15); }
+.dhero-badge.neutral { background: var(--bg-surface); color: var(--text-tertiary); border: 1px solid var(--glass-border); }
 
 .dhero-divider { height: 1px; background: var(--glass-border); margin: 18px 0 14px; }
 .dhero-footer { display: flex; gap: 24px; }
@@ -657,16 +658,15 @@ select.input-field option { background: var(--bg-dropdown); }
 /* Side KPIs column */
 .dash-kpis-col { display: flex; flex-direction: column; gap: 10px; }
 .dkpi {
-  padding: 16px 18px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex: 1;
 }
-.dkpi-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 5px; }
-.dkpi-value { font-size: 19px; font-weight: 700; font-family: var(--font-mono); letter-spacing: -0.5px; }
-.dkpi-sub { font-size: 10px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 3px; }
-.dkpi-emoji { font-size: 22px; opacity: 0.6; flex-shrink: 0; }
+.dkpi-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 4px; }
+.dkpi-value { font-size: 18px; font-weight: 700; font-family: var(--font-mono); letter-spacing: -0.5px; }
+.dkpi-sub { font-size: 10px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 2px; }
 
 /* ═══════════════════════════
    CHART CARDS
@@ -694,11 +694,11 @@ select.input-field option { background: var(--bg-dropdown); }
 .table-title { font-size: 14px; font-weight: 700; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
-th { padding: 10px 20px; text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0px; text-transform: none; color: var(--text-tertiary); background: var(--table-header-bg); border-bottom: 1px solid var(--glass-border); }
-td { padding: 13px 20px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--table-border); font-family: var(--font-mono); }
+th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0px; text-transform: none; color: var(--text-tertiary); background: var(--table-header-bg); border-bottom: 1px solid var(--glass-border); white-space: nowrap; }
+td { padding: 12px 14px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--table-border); font-family: var(--font-mono); }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--table-hover); }
-.td-desc { color: var(--text-primary); font-family: var(--font); font-size: 13.5px; font-weight: 500; }
+.td-desc { color: var(--text-primary); font-family: var(--font); font-size: 13.5px; font-weight: 500; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .td-amount { color: var(--text-primary); font-weight: 600; text-align: right; white-space: nowrap; }
 .td-amount.negative { color: var(--red); }
 .td-amount.positive { color: var(--green); }
@@ -953,7 +953,7 @@ tr:hover td { background: var(--table-hover); }
   transition: all 0.15s;
 }
 .top5-item:hover { background: var(--bg-surface-hover); border-color: var(--glass-border); }
-.top5-rank { font-size: 11px; font-weight: 500; letter-spacing: 0px; color: var(--text-tertiary); margin-bottom: 6px; }
+.top5-rank { font-size: 11px; font-weight: 600; font-family: var(--font-mono); letter-spacing: -0.3px; color: var(--text-secondary); margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-surface); border-radius: 4px; padding: 2px 6px; min-width: 22px; }
 .top5-desc { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top5-amount { font-size: 16px; font-weight: 700; font-family: var(--font-mono); color: var(--text-primary); }
 .top5-cat { font-size: 10px; color: var(--text-tertiary); margin-top: 4px; }
@@ -962,26 +962,31 @@ tr:hover td { background: var(--table-hover); }
    MONTH TOGGLE
 ═══════════════════════════ */
 .month-toggle {
-  display: flex;
-  gap: 3px;
+  display: inline-flex;
+  gap: 1px;
   background: var(--bg-surface);
   border: 1px solid var(--glass-border);
-  border-radius: var(--r-xs);
-  padding: 3px;
+  border-radius: var(--r-sm);
+  padding: 2px;
+  position: relative;
 }
 .mt-btn {
-  padding: 5px 12px;
+  padding: 5px 14px;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   border: none;
   background: none;
   color: var(--text-tertiary);
-  font-family: var(--font);
-  transition: all 0.15s;
+  font-family: var(--font-mono);
+  transition: all 0.2s ease;
+  letter-spacing: -0.2px;
+  position: relative;
+  z-index: 1;
 }
-.mt-btn.active { background: var(--bg-surface-active); color: var(--text-primary); }
+.mt-btn:hover:not(.active) { color: var(--text-secondary); }
+.mt-btn.active { background: var(--text-primary); color: var(--bg-base); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
 
 /* ═══════════════════════════
    EMPTY STATE
@@ -1070,7 +1075,7 @@ tr:hover td { background: var(--table-hover); }
   border-radius: var(--r-xs); transition: color 0.2s;
   flex-shrink: 0;
 }
-.mobile-nav-btn span:first-child { font-size: 18px; }
+.mobile-nav-btn span:first-child { font-size: 18px; display: flex; align-items: center; justify-content: center; }
 .mobile-nav-btn.active { color: var(--blue); font-weight: 600; }
 .mobile-nav-btn:active { background: var(--bg-surface); }
 
@@ -1311,39 +1316,39 @@ tr:hover td { background: var(--table-hover); }
 
   <div class="nav-section-label">Principal</div>
   <button class="nav-item active" id="ni-dashboard" data-tooltip="Inicio" onclick="nav('dashboard')">
-    <span class="nav-icon">🏠</span> <span>Inicio</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span> <span>Inicio</span>
   </button>
   <button class="nav-item" id="ni-transactions" data-tooltip="Movimientos" onclick="nav('transactions')">
-    <span class="nav-icon">↕</span> <span>Movimientos</span>
-    <span id="review-badge" style="display:none;margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:10px;line-height:1.4;"></span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg></span> <span>Movimientos</span>
+    <span id="review-badge" style="display:none;margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:4px;line-height:1.4;"></span>
   </button>
   <button class="nav-item" id="ni-cuentas" data-tooltip="Cuentas" onclick="nav('cuentas')">
-    <span class="nav-icon">🏦</span> <span>Cuentas</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 6h14"/></svg></span> <span>Cuentas</span>
   </button>
   <button class="nav-item" id="ni-inversiones" data-tooltip="Inversiones" onclick="nav('inversiones')">
-    <span class="nav-icon">📈</span> <span>Inversiones</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,13 6,7 10,10 14,3"/><polyline points="10,3 14,3 14,7"/></svg></span> <span>Inversiones</span>
   </button>
 
   <div class="nav-section-label" style="margin-top:8px;">Análisis</div>
   <button class="nav-item" id="ni-compare" data-tooltip="Comparar meses" onclick="nav('compare')">
-    <span class="nav-icon">⇄</span> <span>Comparar meses</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2v12M12 2v12M1 8h14"/></svg></span> <span>Comparar</span>
   </button>
   <button class="nav-item" id="ni-fixed" data-tooltip="Gastos Fijos" onclick="nav('fixed')">
-    <span class="nav-icon">📌</span> <span>Gastos Fijos</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg></span> <span>Gastos fijos</span>
   </button>
   <button class="nav-item" id="ni-reports" data-tooltip="Reportes" onclick="nav('reports')">
-    <span class="nav-icon">📋</span> <span>Reportes</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="12" height="14" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg></span> <span>Reportes</span>
   </button>
   <button class="nav-item" id="ni-pending" data-tooltip="Pendientes" onclick="nav('pending')">
-    <span class="nav-icon">🔔</span> <span>Pendientes</span> <span id="pending-badge" class="pending-badge" style="display:none">0</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></span> <span>Pendientes</span> <span id="pending-badge" class="pending-badge" style="display:none">0</span>
   </button>
 
-  <div class="nav-section-label" style="margin-top:8px;">Config</div>
+  <div class="nav-section-label" style="margin-top:8px;">Acciones</div>
   <button class="nav-item" id="ni-new-txn" data-tooltip="Cargar gasto" onclick="openNewTxn()">
-    <span class="nav-icon">＋</span> <span>Cargar gasto</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span> <span>Cargar gasto</span>
   </button>
   <button class="nav-item" id="ni-settings" data-tooltip="Configuración" onclick="nav('settings')">
-    <span class="nav-icon">⚙</span> <span>Configuración</span>
+    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.3 8.7a4.7 4.7 0 00.1-.7 4.7 4.7 0 00-.1-.7l1.5-1.2-.9-1.5-1.8.5a5.3 5.3 0 00-1.2-.7L9.5 2.5h-3l-.4 1.9a5.3 5.3 0 00-1.2.7l-1.8-.5-.9 1.5 1.5 1.2a4.7 4.7 0 000 1.4l-1.5 1.2.9 1.5 1.8-.5c.4.3.8.5 1.2.7l.4 1.9h3l.4-1.9c.4-.2.8-.4 1.2-.7l1.8.5.9-1.5z"/><circle cx="8" cy="8" r="2"/></svg></span> <span>Config</span>
   </button>
 
   <div class="sidebar-spacer"></div>
@@ -1399,8 +1404,7 @@ tr:hover td { background: var(--table-hover); }
 
     <!-- Hero row -->
     <div class="dash-hero-layout fade-up d1">
-      <div class="glass-card accent-blue dash-hero" style="position:relative;">
-        <div class="dash-hero-glow"></div>
+      <div class="glass-card dash-hero" style="position:relative;">
         <div class="dhero-eyebrow">Gasto total · <span id="dhc-month-label">—</span></div>
         <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
           <div class="dhero-amount" id="kpi-ars">—</div>
@@ -1435,7 +1439,6 @@ tr:hover td { background: var(--table-hover); }
             <div class="dkpi-value" id="kpi-debito">—</div>
             <div class="dkpi-sub" id="kpi-debito-d">—</div>
           </div>
-          <div class="dkpi-emoji">🏦</div>
         </div>
         <div class="glass-card dkpi">
           <div class="dkpi-left">
@@ -1443,15 +1446,13 @@ tr:hover td { background: var(--table-hover); }
             <div class="dkpi-value" id="kpi-tc">—</div>
             <div class="dkpi-sub" id="kpi-tc-d">—</div>
           </div>
-          <div class="dkpi-emoji">💳</div>
         </div>
-        <div class="glass-card dkpi" style="border-color:rgba(74,124,89,0.25);">
+        <div class="glass-card dkpi">
           <div class="dkpi-left">
             <div class="dkpi-label">Total combinado</div>
-            <div class="dkpi-value" id="kpi-total-combined" style="color:var(--blue-light);">—</div>
+            <div class="dkpi-value" id="kpi-total-combined" style="color:var(--blue);">—</div>
             <div class="dkpi-sub" id="kpi-total-combined-d">—</div>
           </div>
-          <div class="dkpi-emoji">📊</div>
         </div>
       </div>
     </div>
@@ -1460,31 +1461,31 @@ tr:hover td { background: var(--table-hover); }
     <div class="fade-up d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
       <div class="glass-card" style="padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <div class="chart-card-title" style="margin:0;">💵 Dólar MEP</div>
+          <div class="chart-card-title" style="margin:0;">Dólar MEP</div>
           <div id="mep-updated" style="font-size:10px;color:var(--text-tertiary);"></div>
         </div>
         <div style="display:flex;gap:20px;align-items:baseline;">
           <div>
             <div style="font-size:11px;color:var(--text-tertiary);font-weight:500;">Compra</div>
-            <div id="mep-compra" style="font-size:26px;font-weight:700;letter-spacing:-1px;color:var(--green);">—</div>
+            <div id="mep-compra" style="font-size:22px;font-weight:700;letter-spacing:-0.5px;color:var(--text-primary);">—</div>
           </div>
           <div>
             <div style="font-size:11px;color:var(--text-tertiary);font-weight:500;">Venta</div>
-            <div id="mep-venta" style="font-size:26px;font-weight:700;letter-spacing:-1px;color:var(--red);">—</div>
+            <div id="mep-venta" style="font-size:22px;font-weight:700;letter-spacing:-0.5px;color:var(--text-primary);">—</div>
           </div>
           <div style="margin-left:auto;text-align:right;">
             <div style="font-size:11px;color:var(--text-tertiary);font-weight:500;">En app</div>
             <div style="font-size:22px;font-weight:700;color:var(--blue);">$<span id="mep-app-rate">—</span></div>
           </div>
         </div>
-        <button class="btn btn-glass" onclick="openConversionModal()" style="margin-top:14px;font-size:11px;padding:6px 14px;width:100%;">💱 Registrar cambio USD → ARS</button>
+        <button class="btn btn-glass" onclick="openConversionModal()" style="margin-top:14px;font-size:11px;padding:6px 14px;width:100%;">Registrar cambio USD → ARS</button>
       </div>
       <div class="glass-card" style="padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <div class="chart-card-title" style="margin:0;">💰 Balance USD</div>
+          <div class="chart-card-title" style="margin:0;">Balance USD</div>
         </div>
         <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:14px;">
-          <div id="usd-available" style="font-size:32px;font-weight:800;letter-spacing:-1px;color:var(--blue);">—</div>
+          <div id="usd-available" style="font-size:26px;font-weight:700;letter-spacing:-0.5px;color:var(--blue);">—</div>
           <div style="font-size:11px;color:var(--text-tertiary);">disponibles</div>
         </div>
         <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--glass-border);">
@@ -1549,7 +1550,7 @@ tr:hover td { background: var(--table-hover); }
     <!-- Cuotas activas -->
     <div class="glass-card fade-up d4" id="dash-cuotas-section" style="padding:0;margin-top:20px;">
       <div class="table-header">
-        <div class="table-title">📋 Cuotas activas</div>
+        <div class="table-title">Cuotas activas</div>
         <div style="display:flex;align-items:center;gap:8px;">
           <select class="filter-select filter-select-sm" id="dash-cuota-tc-filter" onchange="renderDashCuotas()">
             <option value="">Todas las tarjetas</option>
@@ -1596,7 +1597,7 @@ tr:hover td { background: var(--table-hover); }
   <div class="glass-card fade-up d1" style="padding:16px 20px;">
     <div class="filter-row">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" style="font-size:13px;opacity:0.5;">⌕</span>
         <input type="text" class="search-input" placeholder="Buscar movimientos..." id="txn-search" oninput="renderTransactions()">
       </div>
       <select class="filter-select" id="filter-month" onchange="renderTransactions()">
@@ -1629,7 +1630,7 @@ tr:hover td { background: var(--table-hover); }
         <option value="complete">✅ Cobrado</option>
         <option value="is-reimbursement">🔗 Es reembolso</option>
       </select>
-      <select class="filter-select" id="filter-review" onchange="renderTransactions()" style="border-color:var(--red);color:var(--red);" title="Movimientos marcados para revisar">
+      <select class="filter-select" id="filter-review" onchange="renderTransactions()" title="Movimientos marcados para revisar">
         <option value="" style="color:var(--text-primary);">⚑ Todos</option>
         <option value="review">⚑ Para revisar</option>
         <option value="ok">✓ Revisados</option>
@@ -8210,15 +8211,15 @@ function installApp() {
 
 <div class="mobile-nav" id="mobile-nav">
   <div class="mobile-nav-scroll">
-    <button class="mobile-nav-btn active" data-page="dashboard" onclick="mobileNav('dashboard')"><span>🏠</span>Inicio</button>
-    <button class="mobile-nav-btn" data-page="transactions" onclick="mobileNav('transactions')"><span>↕</span>Movimientos</button>
-    <button class="mobile-nav-btn" data-page="cuentas" onclick="mobileNav('cuentas')"><span>🏦</span>Cuentas</button>
-    <button class="mobile-nav-btn" data-page="inversiones" onclick="mobileNav('inversiones')"><span>📈</span>Inversiones</button>
-    <button class="mobile-nav-btn" data-page="compare" onclick="mobileNav('compare')"><span>⇄</span>Comparar</button>
-    <button class="mobile-nav-btn" data-page="pending" onclick="mobileNav('pending')"><span>🔔</span>Pendientes</button>
-    <button class="mobile-nav-btn" data-page="fixed" onclick="mobileNav('fixed')"><span>📌</span>Fijos</button>
-    <button class="mobile-nav-btn" data-page="reports" onclick="mobileNav('reports')"><span>📋</span>Reportes</button>
-    <button class="mobile-nav-btn" data-page="settings" onclick="mobileNav('settings')"><span>⚙</span>Config</button>
+    <button class="mobile-nav-btn active" data-page="dashboard" onclick="mobileNav('dashboard')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>Inicio</button>
+    <button class="mobile-nav-btn" data-page="transactions" onclick="mobileNav('transactions')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg></span>Movimientos</button>
+    <button class="mobile-nav-btn" data-page="cuentas" onclick="mobileNav('cuentas')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 6h14"/></svg></span>Cuentas</button>
+    <button class="mobile-nav-btn" data-page="inversiones" onclick="mobileNav('inversiones')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,13 6,7 10,10 14,3"/><polyline points="10,3 14,3 14,7"/></svg></span>Inversiones</button>
+    <button class="mobile-nav-btn" data-page="compare" onclick="mobileNav('compare')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2v12M12 2v12M1 8h14"/></svg></span>Comparar</button>
+    <button class="mobile-nav-btn" data-page="pending" onclick="mobileNav('pending')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></span>Pendientes</button>
+    <button class="mobile-nav-btn" data-page="fixed" onclick="mobileNav('fixed')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg></span>Fijos</button>
+    <button class="mobile-nav-btn" data-page="reports" onclick="mobileNav('reports')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="12" height="14" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg></span>Reportes</button>
+    <button class="mobile-nav-btn" data-page="settings" onclick="mobileNav('settings')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.3 8.7a4.7 4.7 0 00.1-.7 4.7 4.7 0 00-.1-.7l1.5-1.2-.9-1.5-1.8.5a5.3 5.3 0 00-1.2-.7L9.5 2.5h-3l-.4 1.9a5.3 5.3 0 00-1.2.7l-1.8-.5-.9 1.5 1.5 1.2a4.7 4.7 0 000 1.4l-1.5 1.2.9 1.5 1.8-.5c.4.3.8.5 1.2.7l.4 1.9h3l.4-1.9c.4-.2.8-.4 1.2-.7l1.8.5.9-1.5z"/><circle cx="8" cy="8" r="2"/></svg></span>Config</button>
   </div>
 </div>
 </body>
