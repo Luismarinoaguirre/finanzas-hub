@@ -4104,6 +4104,32 @@ function confirmImport() {
 // ═══════════════════════════════════════════════
 let _pendingTxns = [];
 
+function parseCSV(text) {
+  const lines = text.split('\n').filter(l => l.trim());
+  if (!lines.length) return { data: [] };
+  const parseRow = line => {
+    const cols = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { if (inQ && line[i+1] === '"') { cur += '"'; i++; } else inQ = !inQ; }
+      else if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+      else cur += c;
+    }
+    cols.push(cur.trim());
+    return cols;
+  };
+  const headers = parseRow(lines[0]).map(h => h.replace(/^"|"$/g, ''));
+  const data = [];
+  for (let i = 1; i < lines.length; i++) {
+    const vals = parseRow(lines[i]);
+    if (vals.length < 2) continue;
+    const obj = {};
+    headers.forEach((h, j) => { obj[h] = (vals[j] || '').replace(/^"|"$/g, ''); });
+    data.push(obj);
+  }
+  return { data };
+}
+
 async function syncGoogleSheets() {
   const url = state.gsheetsUrl;
   if (!url) {
@@ -4126,7 +4152,7 @@ async function syncGoogleSheets() {
     const res = await fetch(csvUrl);
     if (!res.ok) throw new Error('No se pudo acceder a la sheet. Verificá que esté compartida como pública.');
     const csv = await res.text();
-    const parsed = Papa.parse(csv, { header: true, skipEmptyLines: true });
+    const parsed = parseCSV(csv);
     if (!parsed.data.length) {
       showToast('La sheet está vacía', 'error');
       btn.disabled = false; btn.innerHTML = '↻ Sincronizar';
