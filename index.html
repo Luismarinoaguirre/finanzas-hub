@@ -1187,14 +1187,17 @@ tr:hover td { background: var(--table-hover); }
   .cmp-vs { display: none; }
   #charts-advanced-grid { grid-template-columns: 1fr !important; }
   #fixed-grid { grid-template-columns: 1fr !important; }
+  .header-actions .btn { font-size: 12px; padding: 7px 10px; }
+  .page-title { font-size: 22px; }
   .filter-toggle-btn { display: inline-flex; }
   .filter-extra { display: none; }
   .filter-extra.open { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 8px; }
   .filter-extra.open .filter-select { width: 100%; }
   .filter-active-chips { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 4px 0; }
-  .filter-primary { flex-wrap: nowrap; flex: 1 0 100%; }
-  .filter-primary .search-wrap { min-width: 0; max-width: none; flex: 1; }
-  .filter-primary .filter-select { flex-shrink: 0; font-size: 11px; padding: 7px 8px; }
+  .filter-primary { flex-wrap: wrap; gap: 8px; }
+  .filter-primary .search-wrap { min-width: 0; max-width: none; flex: 1 0 100%; }
+  .filter-primary .filter-select { flex: 1; font-size: 12px; padding: 8px 10px; }
+  .filter-primary .filter-toggle-btn { flex-shrink: 0; }
 
   /* Mobile transaction rows: 2-line card layout */
   #page-transactions thead { display: none; }
@@ -3520,6 +3523,7 @@ function nav(page) {
   const navEl = document.getElementById('ni-' + page);
   if (pageEl) pageEl.classList.add('active');
   if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
   // Animate children
   pageEl?.querySelectorAll('.fade-up').forEach((el, i) => {
     el.style.animation = 'none';
