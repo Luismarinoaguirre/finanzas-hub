@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -28,9 +28,11 @@
   --sidebar-w: 240px;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Space Grotesk', 'SF Mono', monospace;
+  --font-mono: 'DM Mono', 'SF Mono', monospace;
 
   /* Accent colors (work in both modes) */
+  --accent: #4A7C59;
+  --accent-light: #5A9A6E;
   --blue: #4A7C59;
   --blue-light: #5A9A6E;
   --teal: #3D8B6E;
@@ -592,81 +594,89 @@ select.input-field option { background: var(--bg-dropdown); }
 /* ═══════════════════════════
    HERO CARD (Dashboard)
 ═══════════════════════════ */
-.dash-hero-layout {
-  display: grid;
-  grid-template-columns: 1.8fr 1fr;
-  gap: 16px;
-}
+/* ═══ KPI CARDS ═══ */
+/* ═══ Hero Number ═══ */
 .dash-hero {
-  padding: 28px 30px;
-  position: relative;
-  overflow: hidden;
-  min-height: 180px;
+  padding: 4px 0 0;
 }
-.dash-hero-glow {
-  display: none;
-}
-.dhero-eyebrow {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0px;
-  text-transform: none;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-}
-.dhero-amount {
-  font-size: 40px;
-  font-weight: 700;
-  letter-spacing: -2px;
-  font-family: var(--font-mono);
-  color: var(--text-primary);
-  line-height: 1;
-}
-.dhero-sub {
+.dash-hero-label {
   font-size: 13px;
+  font-weight: 400;
   color: var(--text-tertiary);
-  font-family: var(--font-mono);
-  margin-top: 8px;
 }
-.dhero-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 8px;
-  border-radius: var(--r-xs);
-  font-size: 11px;
-  font-weight: 600;
+.dash-hero-amount {
+  font-size: 38px;
+  font-weight: 500;
   font-family: var(--font-mono);
-  margin-left: 10px;
+  color: var(--accent);
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 4px 0;
 }
-.dhero-badge.safe { background: rgba(74,124,89,0.08); color: var(--green); border: 1px solid rgba(74,124,89,0.15); }
-.dhero-badge.warn { background: rgba(212,145,94,0.08); color: var(--orange); border: 1px solid rgba(212,145,94,0.15); }
-.dhero-badge.danger { background: rgba(212,94,94,0.08); color: var(--red); border: 1px solid rgba(212,94,94,0.15); }
-.dhero-badge.neutral { background: var(--bg-surface); color: var(--text-tertiary); border: 1px solid var(--glass-border); }
+.dash-hero-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
 
-.dhero-divider { height: 1px; background: var(--glass-border); margin: 18px 0 14px; }
-.dhero-footer { display: flex; gap: 24px; }
-.dhero-stat { display: flex; flex-direction: column; gap: 3px; }
-.dhero-stat-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); text-transform: none; letter-spacing: 0px; }
-.dhero-stat-val { font-size: 15px; font-weight: 700; font-family: var(--font-mono); }
+/* ═══ KPI Chips ═══ */
+.kpi-chips {
+  display: flex;
+  gap: 10px;
+}
+.kpi-chip {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+.kpi-chip-label {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+.kpi-chip-amount {
+  font-size: 18px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+.kpi-chip-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+}
+.kpi-income .kpi-chip-amount { color: var(--green); }
+.kpi-gastos .kpi-chip-amount { color: var(--red); }
+.kpi-tarjetas .kpi-chip-amount { color: var(--gold); }
+
+/* ═══ Dashboard Actions Menu ═══ */
+.dash-fab:hover { transform: scale(1.08); }
+.dash-action-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: var(--font);
+}
+.dash-action-item:hover {
+  background: var(--bg-surface-hover);
+}
 
 /* Progress bar */
-.progress-wrap { margin-top: 14px; }
-.progress-track { height: 4px; background: var(--track-bg); border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 2px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
-.progress-label { font-size: 10px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 6px; }
-
-/* Side KPIs column */
-.dash-kpis-col { display: flex; flex-direction: column; gap: 10px; }
-.dkpi {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex: 1;
-}
-.dkpi-label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 4px; }
-.dkpi-value { font-size: 18px; font-weight: 700; font-family: var(--font-mono); letter-spacing: -0.5px; }
-.dkpi-sub { font-size: 10px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 2px; }
+.progress-card { padding: 0; }
+.progress-track { height: 6px; background: var(--track-bg); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.progress-label { font-size: 11px; font-family: var(--font-mono); color: var(--text-tertiary); margin-top: 6px; }
 
 /* ═══════════════════════════
    CHART CARDS
@@ -698,7 +708,9 @@ th { padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 500; le
 td { padding: 12px 14px; font-size: 13px; color: var(--text-secondary); border-bottom: 1px solid var(--table-border); font-family: var(--font-mono); }
 tr:last-child td { border-bottom: none; }
 tr:hover td { background: var(--table-hover); }
-.td-desc { color: var(--text-primary); font-family: var(--font); font-size: 13.5px; font-weight: 500; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.td-desc { color: var(--text-primary); font-family: var(--font); font-size: 13.5px; font-weight: 500; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.txn-bank-icon { min-width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+[data-theme="dark"] .txn-bank-icon { box-shadow: 0 1px 6px rgba(0,0,0,0.2); }
 .td-amount { color: var(--text-primary); font-weight: 600; text-align: right; white-space: nowrap; }
 .td-amount.negative { color: var(--red); }
 .td-amount.positive { color: var(--green); }
@@ -725,26 +737,44 @@ tr:hover td { background: var(--table-hover); }
    CREDIT CARDS SECTION
 ═══════════════════════════ */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+/* ═══ Physical Card Style ═══ */
 .tc-card {
-  padding: 22px 24px;
+  padding: 24px;
   position: relative;
   overflow: hidden;
-  min-height: 160px;
+  aspect-ratio: 1.7;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
+.tc-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 32px rgba(0,0,0,0.4); }
 .tc-card-shimmer {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--bg-surface-hover) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 40%, rgba(255,255,255,0.05) 100%);
   pointer-events: none;
 }
-.tc-card-name { font-size: 13px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.3px; margin-bottom: 18px; }
-.tc-card-amount { font-size: 30px; font-weight: 700; font-family: var(--font-mono); letter-spacing: -1.2px; color: var(--text-primary); line-height: 1; }
-.tc-card-limit-row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
-.tc-card-limit { font-size: 11px; font-family: var(--font-mono); color: var(--text-tertiary); }
-.tc-card-pct { font-size: 12px; font-weight: 700; font-family: var(--font-mono); }
-.tc-bar { height: 3px; background: var(--track-bg); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.tc-card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.tc-card-bank { font-size: 14px; font-weight: 600; letter-spacing: 0.5px; opacity: 0.9; }
+.tc-card-type-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 3px 10px; border-radius: 6px; background: rgba(255,255,255,0.15); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.tc-card-chip { width: 36px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #d4af37 0%, #f5e6a8 50%, #d4af37 100%); margin: 4px 0; opacity: 0.85; }
+.tc-card-number { font-size: 15px; font-family: var(--font-mono); letter-spacing: 3px; opacity: 0.7; margin: 0; }
+.tc-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.tc-card-info { display: flex; flex-direction: column; gap: 2px; }
+.tc-card-info-label { font-size: 9px; letter-spacing: 0.5px; opacity: 0.5; }
+.tc-card-info-val { font-size: 13px; font-weight: 600; font-family: var(--font-mono); }
+.tc-card-logo { font-size: 32px; font-weight: 800; opacity: 0.3; font-style: italic; letter-spacing: -1px; }
+.tc-card-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+.tc-card-stat-label { font-size: 10px; color: var(--text-tertiary); font-weight: 500; margin-bottom: 3px; }
+.tc-card-stat-val { font-size: 15px; font-weight: 700; font-family: var(--font-mono); }
+.tc-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 8px; overflow: hidden; }
 .tc-bar-fill { height: 100%; border-radius: 2px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
-.tc-card-logo { position: absolute; bottom: 20px; right: 20px; font-size: 28px; opacity: 0.25; }
+.tc-card-pct-label { font-size: 11px; font-weight: 600; margin-top: 4px; text-align: right; }
 
 /* TC Total banner */
 .tc-total-banner {
@@ -1044,7 +1074,7 @@ tr:hover td { background: var(--table-hover); }
 ═══════════════════════════ */
 @media (max-width: 1024px) {
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .dash-hero-layout { grid-template-columns: 1fr; }
+  .kpi-chips { flex-wrap: wrap; }
   .charts-row { grid-template-columns: 1fr; }
   .top5-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -1088,6 +1118,9 @@ tr:hover td { background: var(--table-hover); }
   .mobile-nav { display: block; }
   .main { padding: 20px 16px 90px; }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .kpi-chips { overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 4px; flex-wrap: nowrap; }
+  .kpi-chip { min-width: 110px; flex-shrink: 0; padding: 10px 12px; }
+  .dash-hero-amount { font-size: 32px; }
   .top5-grid { grid-template-columns: 1fr 1fr; }
   .modal-grid { grid-template-columns: 1fr; }
   .tc-total-banner { flex-direction: column; }
@@ -1288,7 +1321,7 @@ tr:hover td { background: var(--table-hover); }
 <script>
 // Prevent theme flash — apply saved theme before paint
 (function(){
-  var t = localStorage.getItem('finanzas_hub_theme') || 'light';
+  var t = localStorage.getItem('finanzas_hub_theme') || 'dark';
   var r = t === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
   document.documentElement.setAttribute('data-theme', r);
 })();
@@ -1333,9 +1366,6 @@ tr:hover td { background: var(--table-hover); }
   <button class="nav-item" id="ni-compare" data-tooltip="Comparar meses" onclick="nav('compare')">
     <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2v12M12 2v12M1 8h14"/></svg></span> <span>Comparar</span>
   </button>
-  <button class="nav-item" id="ni-fixed" data-tooltip="Gastos Fijos" onclick="nav('fixed')">
-    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg></span> <span>Gastos fijos</span>
-  </button>
   <button class="nav-item" id="ni-reports" data-tooltip="Reportes" onclick="nav('reports')">
     <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="12" height="14" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg></span> <span>Reportes</span>
   </button>
@@ -1344,9 +1374,6 @@ tr:hover td { background: var(--table-hover); }
   </button>
 
   <div class="nav-section-label" style="margin-top:8px;">Acciones</div>
-  <button class="nav-item" id="ni-new-txn" data-tooltip="Cargar gasto" onclick="openNewTxn()">
-    <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v10M3 8h10"/></svg></span> <span>Cargar gasto</span>
-  </button>
   <button class="nav-item" id="ni-settings" data-tooltip="Configuración" onclick="nav('settings')">
     <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.3 8.7a4.7 4.7 0 00.1-.7 4.7 4.7 0 00-.1-.7l1.5-1.2-.9-1.5-1.8.5a5.3 5.3 0 00-1.2-.7L9.5 2.5h-3l-.4 1.9a5.3 5.3 0 00-1.2.7l-1.8-.5-.9 1.5 1.5 1.2a4.7 4.7 0 000 1.4l-1.5 1.2.9 1.5 1.8-.5c.4.3.8.5 1.2.7l.4 1.9h3l.4-1.9c.4-.2.8-.4 1.2-.7l1.8.5.9-1.5z"/><circle cx="8" cy="8" r="2"/></svg></span> <span>Config</span>
   </button>
@@ -1377,9 +1404,14 @@ tr:hover td { background: var(--table-hover); }
       <select id="dash-month-select" class="txn-select" onchange="setDashMonth(this.value)">
         <option value="">Mes actual</option>
       </select>
-      <button class="btn btn-glass" onclick="openNewTxn()">＋ Cargar</button>
-      <button class="btn btn-primary" onclick="document.getElementById('csvInput').click()">↑ Subir Archivo</button>
-      <button class="btn" id="cloud-sync-btn" onclick="supabaseSyncFull()" style="background:var(--blue);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;margin-left:6px;">☁ Sync</button>
+      <div class="dash-actions-menu" style="position:relative;">
+        <button class="btn dash-fab" onclick="toggleDashActions()" style="background:var(--accent);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;transition:transform 0.2s;">+</button>
+        <div id="dash-actions-dropdown" style="display:none;position:absolute;right:0;top:42px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:6px;min-width:180px;z-index:50;box-shadow:var(--glass-shadow-lg);">
+          <button class="dash-action-item" onclick="openNewTxn();closeDashActions()">＋ Cargar gasto</button>
+          <button class="dash-action-item" onclick="document.getElementById('csvInput').click();closeDashActions()">↑ Subir archivo</button>
+          <button class="dash-action-item" id="cloud-sync-btn" onclick="supabaseSyncFull();closeDashActions()">☁ Sincronizar</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1402,60 +1434,47 @@ tr:hover td { background: var(--table-hover); }
   <!-- Dashboard content -->
   <div id="dash-content" style="display:none;flex-direction:column;gap:20px;">
 
-    <!-- Hero row -->
-    <div class="dash-hero-layout fade-up d1">
-      <div class="glass-card dash-hero" style="position:relative;">
-        <div class="dhero-eyebrow">Gasto total · <span id="dhc-month-label">—</span></div>
-        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
-          <div class="dhero-amount" id="kpi-ars">—</div>
-          <div class="dhero-badge neutral" id="dhc-badge">—</div>
-        </div>
-        <div class="dhero-sub" id="kpi-ars-d">—</div>
-        <div class="dhero-divider"></div>
-        <div class="dhero-footer">
-          <div class="dhero-stat">
-            <div class="dhero-stat-label">Ingresos</div>
-            <div class="dhero-stat-val" id="kpi-income">—</div>
-          </div>
-          <div class="dhero-stat">
-            <div class="dhero-stat-label">Margen</div>
-            <div class="dhero-stat-val" id="kpi-margen">—</div>
-          </div>
-          <div class="dhero-stat">
-            <div class="dhero-stat-label">USD</div>
-            <div class="dhero-stat-val" id="kpi-usd">—</div>
-          </div>
-        </div>
-        <div class="progress-wrap" id="progress-wrap" style="display:none;">
-          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-          <div class="progress-label" id="progress-label"></div>
-        </div>
-      </div>
+    <!-- Month label (hidden, used by JS) -->
+    <span id="dhc-month-label" style="display:none;">—</span>
 
-      <div class="dash-kpis-col">
-        <div class="glass-card dkpi">
-          <div class="dkpi-left">
-            <div class="dkpi-label">Débito / Efectivo</div>
-            <div class="dkpi-value" id="kpi-debito">—</div>
-            <div class="dkpi-sub" id="kpi-debito-d">—</div>
-          </div>
-        </div>
-        <div class="glass-card dkpi">
-          <div class="dkpi-left">
-            <div class="dkpi-label">Tarjetas de crédito</div>
-            <div class="dkpi-value" id="kpi-tc">—</div>
-            <div class="dkpi-sub" id="kpi-tc-d">—</div>
-          </div>
-        </div>
-        <div class="glass-card dkpi">
-          <div class="dkpi-left">
-            <div class="dkpi-label">Total combinado</div>
-            <div class="dkpi-value" id="kpi-total-combined" style="color:var(--blue);">—</div>
-            <div class="dkpi-sub" id="kpi-total-combined-d">—</div>
-          </div>
-        </div>
+    <!-- Hero Number + KPI Chips -->
+    <div class="dash-hero fade-up d1">
+      <div class="dash-hero-label">Disponible este mes</div>
+      <div class="dash-hero-amount" id="kpi-disponible">—</div>
+      <div class="dash-hero-sub" id="kpi-disponible-d">—</div>
+    </div>
+    <div class="kpi-chips fade-up d1">
+      <div class="kpi-chip kpi-income">
+        <div class="kpi-chip-label">Ingresos</div>
+        <div class="kpi-chip-amount" id="kpi-income">—</div>
+        <div class="kpi-chip-sub" id="kpi-income-d">—</div>
+      </div>
+      <div class="kpi-chip kpi-gastos">
+        <div class="kpi-chip-label">Gastos</div>
+        <div class="kpi-chip-amount" id="kpi-ars">—</div>
+        <div class="kpi-chip-sub" id="kpi-ars-d">—</div>
+      </div>
+      <div class="kpi-chip kpi-tarjetas">
+        <div class="kpi-chip-label">Tarjetas</div>
+        <div class="kpi-chip-amount" id="kpi-tc">—</div>
+        <div class="kpi-chip-sub" id="kpi-tc-d">—</div>
       </div>
     </div>
+
+    <!-- Budget progress -->
+    <div class="progress-card fade-up d1" id="progress-wrap" style="display:none;">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label"></div>
+    </div>
+
+    <!-- Hidden elements for backward compat -->
+    <span id="dhc-badge" style="display:none;">—</span>
+    <span id="kpi-margen" style="display:none;">—</span>
+    <span id="kpi-usd" style="display:none;">—</span>
+    <span id="kpi-debito" style="display:none;">—</span>
+    <span id="kpi-debito-d" style="display:none;">—</span>
+    <span id="kpi-total-combined" style="display:none;">—</span>
+    <span id="kpi-total-combined-d" style="display:none;">—</span>
 
     <!-- USD / Divisas widget -->
     <div class="fade-up d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
@@ -1703,7 +1722,6 @@ tr:hover td { background: var(--table-hover); }
     <h2 style="font-size:17px;font-weight:700;color:var(--text-primary);margin:0;">🏦 Tarjetas de Débito</h2>
     <span id="debit-section-badge" style="background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--text-secondary);font-weight:500;">0</span>
     <div style="flex:1;height:1px;background:var(--glass-border);"></div>
-    <button class="btn btn-primary" onclick="openEditAccount(null)" style="font-size:13px;padding:6px 14px;">＋ Cuenta</button>
   </div>
 
   <!-- Saldo total -->
@@ -2949,7 +2967,7 @@ function setTheme(mode) {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('finanzas_hub_theme') || 'light';
+  const saved = localStorage.getItem('finanzas_hub_theme') || 'dark';
   setTheme(saved);
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     if (localStorage.getItem('finanzas_hub_theme') === 'system') setTheme('system');
@@ -3333,6 +3351,27 @@ function getMonthKey(d) { const dt = d instanceof Date ? d : new Date(d); return
 function getWeekKey(d) { const dt = d instanceof Date ? d : new Date(d); const day = dt.getDay(); const diff = dt.getDate() - day + (day === 0 ? -6 : 1); const mon = new Date(dt.setDate(diff)); return mon.getFullYear() + '-W' + String(mon.getMonth()+1).padStart(2,'0') + '-' + String(mon.getDate()).padStart(2,'0'); }
 function allMonths() { const s = new Set(state.transactions.map(t => getMonthKey(t.date))); return [...s].sort().reverse(); }
 function catColor(cat) { const i = state.categories.indexOf(cat); return i >= 0 ? CAT_COLORS[i % CAT_COLORS.length] : '#666'; }
+const BANK_ICONS = {
+  'Galicia':     { label:'G',  bg:'#E6F1FB', color:'#185FA5' },
+  'Brubank':     { label:'B',  bg:'#EEEDFE', color:'#3C3489' },
+  'Mercado Pago':{ label:'MP', bg:'#EAF3DE', color:'#3B6D11' },
+  'AMEX':        { label:'AX', bg:'#FAEEDA', color:'#854F0B' },
+  'Takenos':     { label:'TK', bg:'#E1F5EE', color:'#0F6E56' },
+};
+function bankIcon(t) {
+  const bank = t.bank || '';
+  for (const [k,v] of Object.entries(BANK_ICONS)) {
+    if (bank.toLowerCase().includes(k.toLowerCase())) return v;
+  }
+  const tc = t.tcId ? state.creditCards.find(c=>c.id===t.tcId) : null;
+  if (tc) {
+    const nm = tc.name || '';
+    for (const [k,v] of Object.entries(BANK_ICONS)) {
+      if (nm.toLowerCase().includes(k.toLowerCase())) return v;
+    }
+  }
+  return { label: bank.charAt(0).toUpperCase() || '?', bg: 'var(--bg-surface)', color: 'var(--text-secondary)' };
+}
 function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function uid() { return Math.random().toString(36).substr(2,9); }
 function getActiveDashMonth() { return state.dashMonth || getMonthKey(new Date()); }
@@ -3349,6 +3388,20 @@ function parseDate(s) {
 // ═══════════════════════════════════════════════
 //  NAV
 // ═══════════════════════════════════════════════
+function toggleDashActions() {
+  const dd = document.getElementById('dash-actions-dropdown');
+  if (!dd) return;
+  dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+}
+function closeDashActions() {
+  const dd = document.getElementById('dash-actions-dropdown');
+  if (dd) dd.style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const menu = document.querySelector('.dash-actions-menu');
+  if (menu && !menu.contains(e.target)) closeDashActions();
+});
+
 function nav(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -5903,25 +5956,62 @@ function renderDashboard() {
     ? today.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
     : MNAMES[pM-1] + ' ' + pY + ' · mes cerrado';
 
-  // Hero
-  document.getElementById('kpi-ars').textContent = '$' + fmtN(arsGastos);
-  document.getElementById('kpi-ars-d').textContent = monthTxns.length + ' movimientos · $' + fmtN(monthTxns.length > 0 ? arsGastos/Math.max(1,monthTxns.filter(t=>t.currency==='ARS').length) : 0) + ' promedio';
+  // ─── KPI Cards ───
+  // 1. Ingresos
+  document.getElementById('kpi-income').textContent = incTotal > 0 ? '$'+fmtN(incTotal) : '—';
+  const prevMk = pM === 1 ? (pY-1)+'-12' : pY+'-'+String(pM-1).padStart(2,'0');
+  const prevMonthTxns = state.transactions.filter(t => getMonthKey(t.date) === prevMk);
+  const prevInc = (() => { const mi = getMonthIncome(prevMk); return (mi.ars||0)+(mi.arsVar||0)+((mi.usd||0)+(mi.usdVar||0))*state.usdRate; })();
+  const incDelta = prevInc > 0 ? Math.round(((incTotal - prevInc)/prevInc)*100) : null;
+  document.getElementById('kpi-income-d').textContent = incDelta !== null
+    ? (incDelta >= 0 ? '+' : '') + incDelta + '% vs ' + MNAMES[(pM===1?12:pM)-2].toLowerCase().slice(0,3)
+    : MNAMES[pM-1] + ' ' + pY;
 
+  // 2. Gastos
+  document.getElementById('kpi-ars').textContent = '$' + fmtN(arsGastos);
+  const prevGastos = prevMonthTxns.filter(t => t.currency==='ARS' && ['PAGADO','A PAGAR'].includes(t.status||'PAGADO') && isSpending(t)).reduce((s,t)=>s+t.amount,0);
+  const gasDelta = prevGastos > 0 ? Math.round(((arsGastos - prevGastos)/prevGastos)*100) : null;
+  document.getElementById('kpi-ars-d').textContent = gasDelta !== null
+    ? (gasDelta >= 0 ? '+' : '') + gasDelta + '% vs ' + MNAMES[(pM===1?12:pM)-2].toLowerCase().slice(0,3)
+    : monthTxns.length + ' movimientos';
+
+  // 3. Disponible
+  const disponible = incTotal > 0 ? incTotal - totalARS : null;
+  document.getElementById('kpi-disponible').textContent = disponible !== null ? '$'+fmtN(Math.max(0,disponible)) : '—';
+  document.getElementById('kpi-disponible-d').textContent = pct !== null
+    ? Math.max(0, 100 - pct) + '% de tus ingresos'
+    : 'Configura ingresos';
+
+  // 4. Tarjetas
+  const creditoTxns = monthTxns.filter(t => t.source === 'tc' && t.currency === 'ARS' && isSpending(t));
+  const creditoTotal = creditoTxns.reduce((s,t)=>s+t.amount,0);
+  document.getElementById('kpi-tc').textContent = '$'+fmtN(creditoTotal);
+  const tcByCard = {};
+  monthTxns.filter(t => t.tcId && t.currency==='ARS').forEach(t => { tcByCard[t.tcId] = (tcByCard[t.tcId]||0)+t.amount; });
+  const topCard = Object.entries(tcByCard).sort((a,b)=>b[1]-a[1])[0];
+  const topCardName = topCard ? (state.creditCards.find(c=>c.id===topCard[0])?.name||'TC') : null;
+  document.getElementById('kpi-tc-d').textContent = topCardName ? topCardName+': $'+fmtN(topCard[1]) : 'Sin mov de TC';
+
+  // Badge (hidden, backward compat)
   const badge = document.getElementById('dhc-badge');
   if (pct !== null) {
-    const cls = pct >= 100 ? 'danger' : pct >= state.alertPct ? 'warn' : 'safe';
-    badge.className = 'dhero-badge ' + cls;
+    badge.className = 'dhero-badge ' + (pct >= 100 ? 'danger' : pct >= state.alertPct ? 'warn' : 'safe');
     badge.textContent = pct + '% del ingreso';
-  } else {
-    badge.className = 'dhero-badge neutral';
-    badge.textContent = 'Sin ingreso';
   }
 
-  document.getElementById('kpi-income').textContent = incTotal > 0 ? '$'+fmtN(incTotal) : '—';
+  // Hidden backward-compat
   document.getElementById('kpi-margen').textContent = margen !== null ? '$'+fmtN(margen) : '—';
   document.getElementById('kpi-usd').textContent = usdGastos > 0 ? 'U$D '+fmtN(usdGastos) : '—';
+  const debitoTxns = monthTxns.filter(t => t.source === 'cuenta' && t.currency === 'ARS' && ['PAGADO','A PAGAR'].includes(t.status||'PAGADO') && isSpending(t));
+  const debitoTotal = debitoTxns.reduce((s,t)=>s+t.amount,0);
+  document.getElementById('kpi-debito').textContent = '$'+fmtN(debitoTotal);
+  document.getElementById('kpi-debito-d').textContent = debitoTxns.length + ' mov';
+  const combinedTotal = debitoTotal + creditoTotal + (usdGastos * state.usdRate);
+  document.getElementById('kpi-total-combined').textContent = '$'+fmtN(combinedTotal);
+  const el_tcd = document.getElementById('kpi-total-combined-d');
+  if (el_tcd) el_tcd.textContent = '';
 
-  // Progress
+  // Progress bar
   if (pct !== null) {
     document.getElementById('progress-wrap').style.display = 'block';
     const fill = document.getElementById('progress-fill');
@@ -5930,32 +6020,6 @@ function renderDashboard() {
     fill.style.background = col;
     document.getElementById('progress-label').textContent = pct + '% del ingreso usado · meta: ' + state.alertPct + '%';
   }
-
-  // Débito (source='cuenta') vs Crédito (source='tc') split
-  const debitoTxns = monthTxns.filter(t => t.source === 'cuenta' && t.currency === 'ARS' && ['PAGADO','A PAGAR'].includes(t.status||'PAGADO') && isSpending(t));
-  const creditoTxns = monthTxns.filter(t => t.source === 'tc' && t.currency === 'ARS' && isSpending(t));
-  const debitoTotal = debitoTxns.reduce((s,t)=>s+t.amount,0);
-  const creditoTotal = creditoTxns.reduce((s,t)=>s+t.amount,0);
-  const combinedTotal = debitoTotal + creditoTotal + (usdGastos * state.usdRate);
-
-  document.getElementById('kpi-debito').textContent = '$'+fmtN(debitoTotal);
-  document.getElementById('kpi-debito-d').textContent = debitoTxns.length + ' mov · ' + (state.accounts||[]).length + ' cuentas';
-
-  // TC total
-  const tcTxns = monthTxns.filter(t => t.tcId && t.currency==='ARS');
-  const tcTotal = tcTxns.reduce((s,t)=>s+t.amount,0);
-  document.getElementById('kpi-tc').textContent = '$'+fmtN(creditoTotal);
-  const tcByCard = {};
-  tcTxns.forEach(t => { tcByCard[t.tcId] = (tcByCard[t.tcId]||0)+t.amount; });
-  const topCard = Object.entries(tcByCard).sort((a,b)=>b[1]-a[1])[0];
-  const topCardName = topCard ? (state.creditCards.find(c=>c.id===topCard[0])?.name||'TC') : null;
-  document.getElementById('kpi-tc-d').textContent = topCardName ? topCardName+': $'+fmtN(topCard[1]) : 'Sin movimientos de TC';
-
-  // Total combinado
-  document.getElementById('kpi-total-combined').textContent = '$'+fmtN(combinedTotal);
-  const pctDeb = combinedTotal > 0 ? Math.round(debitoTotal/combinedTotal*100) : 0;
-  const pctCred = combinedTotal > 0 ? Math.round(creditoTotal/combinedTotal*100) : 0;
-  document.getElementById('kpi-total-combined-d').textContent = `Débito ${pctDeb}% · Crédito ${pctCred}%`;
 
   renderWeeklyChart(monthTxns);
   renderCatBars(monthTxns);
@@ -6239,8 +6303,9 @@ function renderTxnPage(txns) {
     const amtCls = ['A COBRAR','COBRADO'].includes(status) ? 'positive' : '';
     return `<tr${t.needsReview ? ' style="background:rgba(248,113,113,0.04);"' : ''}>
       <td style="color:var(--text-tertiary);font-size:12px;">${dateStr}</td>
-      <td class="td-desc">
-        ${t.needsReview ? '<span style="display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:5px;vertical-align:middle;flex-shrink:0;" title="Para revisar"></span>' : ''}${esc(t.description)}
+      <td class="td-desc" style="display:flex;align-items:center;gap:8px;">
+        <span class="txn-bank-icon" style="background:${bankIcon(t).bg};color:${bankIcon(t).color}">${bankIcon(t).label}</span>
+        <span>${t.needsReview ? '<span style="display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:5px;vertical-align:middle;" title="Para revisar"></span>' : ''}${esc(t.description)}</span>
       </td>
       <td><span class="badge" style="background:${catColor(t.category||'Otros')}22;color:${catColor(t.category||'Otros')};border:1px solid ${catColor(t.category||'Otros')}33;">${esc(t.category||'Otros')}</span></td>
       <td style="font-size:12px;">${tc?`<span style="color:${tc.color||'var(--blue-light)'};font-weight:600;">💳 ${esc(tc.name)}</span>`:esc(t.bank||'—')}</td>
@@ -6342,43 +6407,45 @@ function renderTarjetas() {
   if (!state.creditCards.length) {
     grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:48px;"><div class="empty-icon">💳</div><div class="empty-title">Sin tarjetas de crédito</div><div class="empty-sub">Agregá tus tarjetas para ver el resumen de gastos y disponible.</div></div>';
   } else {
+    const cardGradients = {
+      VISA: 'linear-gradient(135deg, #1a1f71 0%, #2d4aa8 50%, #1a1f71 100%)',
+      AMEX: 'linear-gradient(135deg, #006fcf 0%, #00a1e4 50%, #006fcf 100%)',
+      MASTERCARD: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+      OTRO: 'linear-gradient(135deg, #2d2d2d 0%, #4a4a4a 50%, #2d2d2d 100%)',
+    };
+    const cardLogos = { VISA: 'VISA', AMEX: 'AMEX', MASTERCARD: 'MC' };
     grid.innerHTML = state.creditCards.map(tc => {
       const tcTxns = monthTxns.filter(t=>t.tcId===tc.id);
       const spent = tcTxns.reduce((s,t)=>s+t.amount,0);
       const available = tc.limit > 0 ? tc.limit - spent : 0;
       const pct = tc.limit > 0 ? Math.round(spent/tc.limit*100) : 0;
-      const availPct = tc.limit > 0 ? available/tc.limit*100 : 100;
-      const availColor = availPct > 50 ? 'var(--green)' : availPct > 30 ? 'var(--orange)' : 'var(--red)';
-      const barColor = pct >= 90 ? 'var(--red)' : pct >= 70 ? 'var(--orange)' : tc.color;
-      const typeBadge = tc.type || 'OTRO';
-      return `<div class="glass-card" style="position:relative;overflow:hidden;padding:20px;">
-        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${tc.color};"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="font-size:15px;font-weight:600;color:${tc.color};">${esc(tc.name)}</div>
-            <span style="background:${tc.color}18;color:${tc.color};font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;letter-spacing:.04em;">${typeBadge}</span>
+      const barColor = pct >= 90 ? '#ef4444' : pct >= 70 ? '#f59e0b' : '#4ade80';
+      const typ = (tc.type||'OTRO').toUpperCase();
+      const grad = cardGradients[typ] || cardGradients.OTRO;
+      const logo = cardLogos[typ] || typ;
+      const availColor = available > 0 ? '#4ade80' : '#ef4444';
+      return `<div>
+        <div class="tc-card" style="background:${grad};">
+          <div class="tc-card-shimmer"></div>
+          <div class="tc-card-top">
+            <div>
+              <div class="tc-card-bank">${esc(tc.name)}</div>
+              <div class="tc-card-chip"></div>
+            </div>
+            <span class="tc-card-type-badge">${typ}</span>
           </div>
-          <div style="font-size:11px;color:var(--text-tertiary);">${tcTxns.length} mov.</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
-          <div>
-            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;margin-bottom:3px;">Limite</div>
-            <div style="font-size:15px;font-weight:700;color:var(--text-primary);">${tc.limit>0?'$'+fmtN(tc.limit):'--'}</div>
-          </div>
-          <div>
-            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;margin-bottom:3px;">Gastado</div>
-            <div style="font-size:15px;font-weight:700;color:var(--text-primary);">$${fmtN(spent)}</div>
-          </div>
-          <div>
-            <div style="font-size:10px;color:var(--text-tertiary);font-weight:500;margin-bottom:3px;">Disponible</div>
-            <div style="font-size:15px;font-weight:700;color:${availColor};">${tc.limit>0?'$'+fmtN(available):'--'}</div>
+          <div class="tc-card-number">•••• •••• •••• ${(tc.last4||'••••')}</div>
+          <div class="tc-card-bottom">
+            <div style="display:flex;gap:20px;">
+              <div class="tc-card-info"><div class="tc-card-info-label">Gastado</div><div class="tc-card-info-val">$${fmtN(spent)}</div></div>
+              <div class="tc-card-info"><div class="tc-card-info-label">Disponible</div><div class="tc-card-info-val" style="color:${availColor}">${tc.limit>0?'$'+fmtN(available):'--'}</div></div>
+            </div>
+            <div class="tc-card-logo">${logo}</div>
           </div>
         </div>
-        ${tc.limit>0?`<div style="width:100%;height:6px;background:var(--bg-surface);border-radius:3px;overflow:hidden;">
-          <div style="width:${Math.min(100,pct)}%;height:100%;background:${barColor};border-radius:3px;transition:width .3s ease;"></div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;margin-top:4px;">
-          <span style="font-size:11px;font-weight:600;color:${barColor};">${pct}% usado</span>
+        ${tc.limit>0?`<div style="margin-top:8px;">
+          <div class="tc-bar" style="background:rgba(255,255,255,0.08);"><div class="tc-bar-fill" style="width:${Math.min(100,pct)}%;background:${barColor};"></div></div>
+          <div class="tc-card-pct-label" style="color:${barColor}">${pct}% usado · ${tcTxns.length} mov</div>
         </div>`:''}
       </div>`;
     }).join('');
@@ -7798,7 +7865,7 @@ function renderCuentas() {
   const pills = document.getElementById('cuentas-summary-pills');
   pills.innerHTML = state.accounts.map(a => {
     const bal = a.balance || 0;
-    return `<div style="display:flex;align-items:center;gap:8px;background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:10px;padding:6px 14px 6px 8px;cursor:pointer;transition:all .15s ease;" onclick="openEditAccount('${a.id}')" onmouseover="this.style.borderColor='var(--glass-border-bright)'" onmouseout="this.style.borderColor='var(--glass-border)'">
+    return `<div style="display:flex;align-items:center;gap:8px;background:var(--bg-surface);border:1px solid var(--glass-border);border-radius:10px;padding:6px 14px 6px 8px;transition:all .15s ease;">
       <div style="width:28px;height:28px;border-radius:8px;background:${a.color}18;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">${a.icon}</div>
       <div>
         <div style="font-size:11px;color:var(--text-tertiary);line-height:1.2;">${a.name}</div>
@@ -7831,7 +7898,6 @@ function renderCuentas() {
             <div class="account-card-currency">${a.currency}</div>
           </div>
         </div>
-        <button class="account-card-edit" onclick="openEditAccount('${a.id}')" title="Editar">✏️</button>
       </div>
       <div class="account-card-balance">
         <div class="account-card-balance-label">Saldo</div>
@@ -7852,11 +7918,7 @@ function renderCuentas() {
         </div>
       </div>
     </div>`;
-  }).join('') + `
-    <div class="account-card-add" onclick="openEditAccount(null)">
-      <div class="account-card-add-icon">＋</div>
-      <div style="font-size:13px;font-weight:500;">Agregar cuenta</div>
-    </div>`;
+  }).join('');
 }
 
 function getCatEmoji(cat) {
@@ -8241,10 +8303,7 @@ function installApp() {
     <button class="mobile-nav-btn" data-page="transactions" onclick="mobileNav('transactions')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg></span>Movimientos</button>
     <button class="mobile-nav-btn" data-page="cuentas" onclick="mobileNav('cuentas')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 6h14"/></svg></span>Cuentas</button>
     <button class="mobile-nav-btn" data-page="inversiones" onclick="mobileNav('inversiones')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,13 6,7 10,10 14,3"/><polyline points="10,3 14,3 14,7"/></svg></span>Inversiones</button>
-    <button class="mobile-nav-btn" data-page="compare" onclick="mobileNav('compare')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2v12M12 2v12M1 8h14"/></svg></span>Comparar</button>
     <button class="mobile-nav-btn" data-page="pending" onclick="mobileNav('pending')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></span>Pendientes</button>
-    <button class="mobile-nav-btn" data-page="fixed" onclick="mobileNav('fixed')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg></span>Fijos</button>
-    <button class="mobile-nav-btn" data-page="reports" onclick="mobileNav('reports')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="1" width="12" height="14" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h3"/></svg></span>Reportes</button>
     <button class="mobile-nav-btn" data-page="settings" onclick="mobileNav('settings')"><span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.3 8.7a4.7 4.7 0 00.1-.7 4.7 4.7 0 00-.1-.7l1.5-1.2-.9-1.5-1.8.5a5.3 5.3 0 00-1.2-.7L9.5 2.5h-3l-.4 1.9a5.3 5.3 0 00-1.2.7l-1.8-.5-.9 1.5 1.5 1.2a4.7 4.7 0 000 1.4l-1.5 1.2.9 1.5 1.8-.5c.4.3.8.5 1.2.7l.4 1.9h3l.4-1.9c.4-.2.8-.4 1.2-.7l1.8.5.9-1.5z"/><circle cx="8" cy="8" r="2"/></svg></span>Config</button>
   </div>
 </div>
