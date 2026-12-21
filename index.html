@@ -1189,6 +1189,16 @@ tr:hover td { background: var(--table-hover); }
   #fixed-grid { grid-template-columns: 1fr !important; }
   .header-actions .btn { font-size: 12px; padding: 7px 10px; }
   .page-title { font-size: 22px; }
+
+  /* Header: title left, actions right, no wrap */
+  .page-header { flex-wrap: nowrap; align-items: center; }
+  .page-header > div:first-child { flex: 1; min-width: 0; }
+  .header-actions { flex-wrap: nowrap; flex-shrink: 0; }
+  .header-actions .txn-select { font-size: 11px; padding: 6px 8px; max-width: 130px; }
+
+  /* Dólar MEP / Balance USD: stack on mobile */
+  .dash-usd-grid { grid-template-columns: 1fr !important; }
+
   .filter-toggle-btn { display: inline-flex; }
   .filter-extra { display: none; }
   .filter-extra.open { display: flex; flex-direction: column; gap: 8px; width: 100%; padding-top: 8px; }
@@ -1581,7 +1591,7 @@ tr:hover td { background: var(--table-hover); }
     <span id="kpi-total-combined-d" style="display:none;">—</span>
 
     <!-- USD / Divisas widget -->
-    <div class="fade-up d2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div class="fade-up d2 dash-usd-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
       <div class="glass-card" style="padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
           <div class="chart-card-title" style="margin:0;">Dólar MEP</div>
@@ -2499,7 +2509,7 @@ tr:hover td { background: var(--table-hover); }
     </div>
   </div>
 
-  <div class="grid-2 fade-up d2">
+  <div class="fade-up d2">
     <div class="glass-card" style="padding:24px;">
       <div class="chart-card-title" style="margin-bottom:16px;">Parámetros</div>
       <div class="input-group" style="margin-bottom:14px;">
