@@ -1147,7 +1147,8 @@ tr:hover td { background: var(--table-hover); }
   background: var(--bg-mid);
   border-top: 1px solid var(--glass-border);
   z-index: 999;
-  padding: 14px 0 env(safe-area-inset-bottom, 16px);
+  padding: 14px 0 calc(env(safe-area-inset-bottom, 16px) + 10px);
+  border-radius: 20px 20px 0 0;
 }
 .mobile-nav-scroll {
   display: flex;
