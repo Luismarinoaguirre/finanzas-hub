@@ -2532,7 +2532,13 @@ tr:hover td { background: var(--table-hover); }
     </div>
   </div>
 
-  <div class="fade-up d2">
+  <!-- Cloud Sync Card -->
+  <div class="glass-card fade-up d2" id="cfg-sync-card" style="padding:24px;">
+    <div class="chart-card-title" style="margin-bottom:16px;">Cuenta y sincronización</div>
+    <div id="cfg-sync-status"></div>
+  </div>
+
+  <div class="fade-up d3">
     <div class="glass-card" style="padding:24px;">
       <div class="chart-card-title" style="margin-bottom:16px;">Parámetros</div>
       <div class="input-group" style="margin-bottom:14px;">
@@ -3330,7 +3336,10 @@ function showAuthModal() {
     modal.className = 'modal-overlay open';
     modal.innerHTML = `
       <div class="modal" style="max-width:400px">
-        <div class="modal-header"><h2>Iniciar sesión</h2></div>
+        <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Iniciar sesión</h2>
+          <button onclick="document.getElementById('auth-modal').classList.remove('open')" style="background:none;border:none;color:var(--text-secondary);font-size:24px;cursor:pointer;padding:4px 8px;line-height:1;">&times;</button>
+        </div>
         <div class="modal-body">
           <p style="margin-bottom:12px;color:var(--text-secondary)">Ingresá tu email y una contraseña para sincronizar tus datos en la nube.</p>
           <input type="email" id="auth-email" class="txn-input" placeholder="tu@email.com" value="luismarinoaguirree@gmail.com" style="width:100%;margin-bottom:12px">
@@ -3340,6 +3349,7 @@ function showAuthModal() {
           <p id="auth-toggle" style="text-align:center;margin-top:8px;font-size:0.85rem;color:var(--text-secondary);cursor:pointer" onclick="toggleAuthMode()">¿Primera vez? <b>Crear cuenta</b></p>
         </div>
       </div>`;
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
     document.body.appendChild(modal);
   } else {
     modal.classList.add('open');
@@ -3385,6 +3395,7 @@ async function handleAuth() {
   }
   document.getElementById('auth-modal').classList.remove('open');
   showToast('Sesión iniciada correctamente', 'success');
+  renderSyncCard();
   await supabaseSyncFull();
 }
 
@@ -7826,9 +7837,47 @@ function saveConfig() {
   renderUSDBalance();
 }
 
+async function renderSyncCard() {
+  const el = document.getElementById('cfg-sync-status');
+  if (!el) return;
+  try {
+    const session = (await sb.auth.getSession()).data.session;
+    if (session) {
+      el.innerHTML = `
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;">${(session.user.email||'?')[0].toUpperCase()}</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;">${esc(session.user.email)}</div>
+            <div style="font-size:12px;color:var(--text-tertiary);">Sincronización activa</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="supabaseSyncFull()">☁ Sincronizar ahora</button>
+          <button class="btn btn-sm" style="background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);" onclick="logoutSupabase()">Cerrar sesión</button>
+        </div>`;
+    } else {
+      el.innerHTML = `
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">No estás logueado. Iniciá sesión para sincronizar tus datos entre dispositivos.</div>
+        <button class="btn btn-primary" onclick="showAuthModal()" style="width:100%;">Iniciar sesión</button>`;
+    }
+  } catch(e) {
+    el.innerHTML = `
+      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">No se pudo verificar la sesión.</div>
+      <button class="btn btn-primary" onclick="showAuthModal()" style="width:100%;">Iniciar sesión</button>`;
+  }
+}
+
+async function logoutSupabase() {
+  await sb.auth.signOut();
+  updateSyncIndicator('idle', 'Sin cuenta');
+  showToast('Sesión cerrada', 'success');
+  renderSyncCard();
+}
+
 function renderSettings() {
   document.getElementById('cfg-gsheets-url').value = state.gsheetsUrl||'';
   document.getElementById('cfg-usd-initial').value = state.usdInitialBalance || '';
+  renderSyncCard();
   const rateDisplay = document.getElementById('cfg-rate-display');
   if (rateDisplay) rateDisplay.textContent = '$' + fmtN(state.usdRate || 0);
   const autoEl = document.getElementById('cfg-rate-auto');
