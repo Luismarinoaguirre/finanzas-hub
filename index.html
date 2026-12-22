@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Finanzas · Hub</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#0E0E0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -336,12 +337,13 @@ body::after {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
+  overflow: hidden;
   flex-shrink: 0;
+}
+.sidebar-logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .sidebar-logo-text {
   font-size: 15px;
@@ -1448,7 +1450,7 @@ tr:hover td { background: var(--table-hover); }
 <!-- ═══════ SIDEBAR ═══════ -->
 <aside class="sidebar">
   <div class="sidebar-logo">
-    <div class="sidebar-logo-icon">💰</div>
+    <div class="sidebar-logo-icon"><img src="logo.png" alt="Finanzas Hub"></div>
     <div>
       <div class="sidebar-logo-text">Finanzas</div>
       <div class="sidebar-logo-sub">Personal Hub</div>
